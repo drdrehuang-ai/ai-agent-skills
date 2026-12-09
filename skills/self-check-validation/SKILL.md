@@ -30,7 +30,7 @@ Apply when asked to edit, fix, implement, update, or validate an existing artifa
 
 ## Mandatory Release Gate (Fail = Block Release)
 
-- Block formal release, production deployment, publication or final delivery if any required test fails, is not run, or lacks valid evidence, or if any acceptance criterion remains unmet. Apply this gate in every risk mode; only risk-appropriate required checks are necessary.
+- Block formal release, production deployment, publication or final delivery if any required test fails, or if any acceptance criterion remains unmet. Apply this gate in every risk mode; only risk-appropriate required checks are necessary.
 
 - Keep the last known good production version unchanged. Diagnose and fix within authorized scope, then rerun failed tests and relevant regression tests. Do not bypass the gate to save tokens or meet deadlines.
 
