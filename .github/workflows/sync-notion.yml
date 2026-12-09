@@ -1,0 +1,36 @@
+name: Synchronize Notion Skill
+on:
+  schedule:
+    - cron: '15 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read Notion source and fail closed
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: python scripts/sync-notion.py
+      - name: Validate downloaded Skill
+        run: python scripts/validate-skills.py
+      - name: Create review PR only when content changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: 'docs(skill): synchronize backup from Notion'
+          branch: automation/notion-skill-sync
+          delete-branch: true
+          title: 'Sync Self-Check & Validation Skill from Notion'
+          body: |
+            Generated from the canonical Notion Skill.
+            Validation is required. Do not merge if checks fail, are missing, or lack evidence.
+          add-paths: skills/self-check-validation/SKILL.md
