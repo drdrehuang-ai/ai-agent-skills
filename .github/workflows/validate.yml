@@ -18,5 +18,17 @@ jobs:
           python-version: '3.12'
       - name: Check required skill files and release gate
         run: python scripts/validate-skills.py
+      - name: Run release-gate negative and positive tests
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee validation-evidence.log
+      - name: Verify nonempty test evidence
+        run: test -s validation-evidence.log
+      - name: Upload validation evidence (required)
+        uses: actions/upload-artifact@v4
+        with:
+          name: skill-validation-evidence
+          path: validation-evidence.log
+          if-no-files-found: error
       - name: Compile Python scripts
         run: python -m py_compile scripts/validate-skills.py scripts/sync-notion.py
