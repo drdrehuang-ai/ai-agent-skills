@@ -42,6 +42,18 @@ def rich_text(items):
             val = item.get("plain_text", item.get("text", {}).get("content", ""))
             link = item.get("href") or (item.get("text", {}).get("link") or {}).get("url")
             output.append(f"[{val}]({link})" if link else val)
+        elif item["type"] == "mention":
+            mention = item.get("mention") or {}
+            page_id = (mention.get("page") or {}).get("id", "").replace("-", "")
+            if page_id == "431edb2a848a812cbc43fca77cb3a41b":
+                output.append("[Agent Operating Guide](https://app.notion.com/p/431edb2a848a812cbc43fca77cb3a41b)")
+            elif item.get("href"):
+                label = item.get("plain_text", "Reference")
+                output.append(f"[{label}]({item['href']})")
+            elif item.get("plain_text") and item["plain_text"] != "Untitled":
+                output.append(item["plain_text"])
+            else:
+                raise ValueError("Unresolved Notion mention; manual review required")
         else:
             output.append(item.get("plain_text", ""))
     return "".join(output)
@@ -84,6 +96,8 @@ def main():
     for value in REQUIRED:
         if value not in text:
             raise ValueError("Required source heading missing: " + value)
+    if "Reference: Untitled" in text or "Agent Operating Guide](https://app.notion.com/p/431edb2a848a812cbc43fca77cb3a41b)" not in text:
+        raise ValueError("Agent Operating Guide reference missing or corrupted")
     if "if any required test fails, is not run, or lacks valid evidence" not in text:
         raise ValueError("Mandatory release gate missing from Notion")
     front = ("---\nname: self-check-validation\ndescription: Risk-based pre-change checks, "
