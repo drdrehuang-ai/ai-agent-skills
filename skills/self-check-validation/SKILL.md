@@ -10,7 +10,7 @@ description: Risk-based pre-change checks, minimal implementation, evidence-back
 
 ## Purpose and triggers
 
-Apply when asked to edit, fix, implement, update, or validate an existing artifact, system, document, dataset or workflow. For simple drafting or translation use only proportionate checks. Prioritize correctness, safety and evidence over token savings. Reference: Untitled.
+Apply when asked to edit, fix, implement, update, or validate an existing artifact, system, document, dataset or workflow. For simple drafting or translation use only proportionate checks. Prioritize correctness, safety and evidence over token savings. Reference: [Agent Operating Guide](https://app.notion.com/p/431edb2a848a812cbc43fca77cb3a41b).
 
 ## Workflow
 
