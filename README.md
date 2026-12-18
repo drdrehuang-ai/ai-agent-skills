@@ -1,6 +1,6 @@
 # AI Agent Skills
 
-Private version-controlled backup of reusable AI agent skills. **Notion is the authoritative source.** GitHub is a read-only reference for Coding Agents except through reviewed synchronization PRs.
+Public version-controlled backup of reusable AI agent skills. **Notion is the authoritative source.** GitHub is a read-only reference for Coding Agents except through reviewed synchronization PRs.
 
 - [Self-Check & Validation Skill (Notion)](https://app.notion.com/431edb2a848a81469e94c27dd4ca694f)
 - [Agent Operating Guide (Notion)](https://app.notion.com/p/431edb2a848a812cbc43fca77cb3a41b)
@@ -11,6 +11,8 @@ Private version-controlled backup of reusable AI agent skills. **Notion is the a
 Required tests failing, incomplete, or without evidence mean **RELEASE BLOCKED**. CI workflows report validation results; **branch protection/rulesets must also require the `validate-skills` check** to prevent merges, and each deployment project must separately enforce its own check. A successful CI check does not itself authorize publication.
 
 ## Notion synchronization
+
+Only content approved for public sharing belongs on the synchronized Skill page. Keep private operating context in Notion.
 
 The scheduled workflow creates or updates a Pull Request from Notion once daily (or on manual dispatch). It never writes to `main` directly. Set GitHub Actions secret `NOTION_TOKEN` as a Notion integration token with access **only** to the Skill page. Do not store secrets in files, issues, comments or logs. A missing token causes synchronization to fail closed; the CI validation workflow can still run.
 
